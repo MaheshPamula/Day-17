@@ -1,0 +1,121 @@
+body {
+    margin: 20px;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+/*  Fade in and slide up Card */
+
+.card-move {
+    width: 300px;
+    height: 150px;
+    border-radius: 10px;
+    box-shadow: 2px 2px 6px gray;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+    animation: moveBox 5s ease-in-out infinite;
+}
+
+@keyframes moveBox {
+    0%, 100% { left: 0; opacity: 1; }
+    50% { left: 60px; opacity: 0.6; box-shadow: 2px 2px 10px green; }
+}
+
+/*  Color Pulse Button */
+.btn {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 18px;
+    margin: 5px;
+    cursor: pointer;
+    transition: all 0.5s ease;
+}
+
+.btn1 { background-color: #4CAF50; }
+.btn2 { background-color: #8e44ad; }
+.btn3 { background-color: #e84393; }
+
+.btn1:hover { background-color: #2e7d32; }
+.btn2:hover { background-color: #5e3370; }
+.btn3:hover { background-color: #c2185b; }
+
+/*  Spinner on Button */
+.load-btn {
+    position: relative;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    background: #3498db;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.spinner {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    width: 16px;
+    height: 16px;
+    border: 2px solid white;
+    border-top: 2px solid transparent;
+    border-radius: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.load-btn:hover .spinner {
+    opacity: 1;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: translateY(-50%) rotate(360deg); }
+}
+
+/*  card flipping front and back */
+
+.flip-card {
+    width: 200px;
+    height: 250px;
+    perspective: 800px;
+    margin-top: 20px;
+}
+
+.flip-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: flip 4s infinite ease-in-out;
+}
+
+.front, .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: white;
+    border-radius: 10px;
+}
+
+.front { background:#c2b718; }
+.back {
+    background: #2ecc71;
+    transform: rotateY(180deg);
+}
+
+@keyframes flip {
+    0%, 100% { transform: rotateY(0deg); }
+    50% { transform: rotateY(180deg); }
+}
